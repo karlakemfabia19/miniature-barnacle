@@ -1,0 +1,247 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LTO Certification</title>
+  <style>
+    :root{--page-width:210mm;--page-margin:18mm;--label-w:220px}
+    body{
+      font-family:Arial,Helvetica,sans-serif;
+      margin:0 auto; padding:var(--page-margin);
+      width:var(--page-width); box-sizing:border-box;
+      line-height:1.35; color:#000;
+    }
+    .title{ text-align:center; text-decoration:underline; margin:18px 0 16px; font-size:20px; font-weight:700; }
+    .field-row{ display:flex; align-items:baseline; margin:10px 0; gap:10px; flex-wrap:wrap; }
+    .field-label{ width:var(--label-w); font-weight:700; }
+    .field-input{ flex:1 1 300px; max-width:100%; border:none; border-bottom:1px solid #000; padding:2px 4px; font-size:20px; outline:none; }
+    .muted{ color:#111; }
+    .print-btn{ margin-top:24px; padding:10px 18px; font-size:20px; cursor:pointer; }
+    #certificate-copy{ display:none; }
+    .page-break{ page-break-after:always; }
+    @page{ size:A4; margin:var(--page-margin); }
+    @media print{
+      .print-btn{ display:none; }
+      input.field-input{ border-bottom:1px solid #000 !important; }
+      #certificate-copy{ display:block; }
+      .hide-print{ display:none !important; }
+    }
+  
+@media print {
+  select.field-input {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    border: none;
+    background: none;
+    pointer-events: none;
+  }
+}
+
+</style>
+</head>
+<body>
+
+  <!-- Certificate (first copy) -->
+  <div id="certificate"></br>
+    <div class="title">CERTIFICATION</div>
+
+    <p><strong>TO WHOM IT MAY CONCERN:</strong></p>
+    <p>This is to certify that the motor vehicle/motorcycle with the following details has undergone a
+    plate number change in accordance with the regulations of the Land Transportation Office:</p>
+
+    <div class="field-row"><div class="field-label">Registered Owner:</div><input class="field-input" id="owner" /></div>
+    <div class="field-row"><div class="field-label">Vehicle Make/Model:</div><input class="field-input" id="makeModel" /></div>
+    <div class="field-row"><div class="field-label">MV File No.:</div><input class="field-input" id="mvFile" maxlength="15" /></div>
+
+    <div class="field-row hide-print"><div class="field-label">Engine Number:</div><input class="field-input" id="engine" /></div>
+    <div class="field-row hide-print"><div class="field-label">Chassis Number:</div><input class="field-input" id="chassis" /></div>
+
+    <div class="field-row"><div class="field-label">Old Plate Number:</div><input class="field-input" id="oldPlate" /></div>
+    <div class="field-row"><div class="field-label">New Plate Number:</div><input class="field-input" id="newPlate" maxlength="6" /></div>
+
+    <p>The change of plate number has been duly processed and recorded as per official procedures. This certification is issued as proof of the plate number replacement.</p>
+    <p><strong>Accountability Declaration:</strong></p>
+    <p class="muted">By accepting this certificate and the corresponding plate, the recipient affirms that the information submitted is true, accurate, and complete, and consents to the use of said information for lawful LTO transactions and official records.</p>
+    
+<p>Issued this <strong><span id="dateOut">[date]</span></strong> – 
+<strong><span id="timeOut">[time]</span></strong> at the 
+<select id="office" class="field-input">
+  <option value="">-- Select LTO Office --</option>
+  <option>LTO Agoo District Office</option>
+  <option>LTO Alaminos District Office</option>
+  <option>LTO Batac District Office</option>
+  <option>LTO Bayambang District Office</option>
+  <option>LTO Binalonan District Office</option>
+  <option>LTO Burgos Extension Office</option>
+  <option>LTO Candon District Office</option>
+  <option>LTO Dagupan District Office</option>
+  <option>LTO Laoag District Office</option>
+  <option>LTO Lingayen District Office</option>
+  <option>LTO Naguilian Extension Office</option>
+  <option>LTO San Carlos District Office</option>
+  <option>LTO Rosales District Office</option>
+  <option>LTO San Fernando La Union District Office</option>
+  <option>LTO San Ildefonso District Office</option>
+</select></p>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- Certificate (second copy) -->
+  <div id="certificate-copy"></br></br></br></br>
+    <div class="title">CERTIFICATION</div>
+
+    <p><strong>TO WHOM IT MAY CONCERN:</strong></p>
+    <p>This is to certify that the motor vehicle/motorcycle with the following details has undergone a
+    plate number change in accordance with the regulations of the Land Transportation Office:</p>
+
+    <div class="field-row"><div class="field-label">Registered Owner:</div><input class="field-input" id="owner2" /></div>
+    <div class="field-row"><div class="field-label">Vehicle Make/Model:</div><input class="field-input" id="makeModel2" /></div>
+    <div class="field-row"><div class="field-label">MV File No.:</div><input class="field-input" id="mvFile2" maxlength="15" /></div>
+
+    <div class="field-row hide-print"><div class="field-label">Engine Number:</div><input class="field-input" id="engine2" /></div>
+    <div class="field-row hide-print"><div class="field-label">Chassis Number:</div><input class="field-input" id="chassis2" /></div>
+
+    <div class="field-row"><div class="field-label">Old Plate Number:</div><input class="field-input" id="oldPlate2" /></div>
+    <div class="field-row"><div class="field-label">New Plate Number:</div><input class="field-input" id="newPlate2" maxlength="6" /></div>
+
+    <p>The change of plate number has been duly processed and recorded as per official procedures. This certification is issued as proof of the plate number replacement.</p>
+    <p><strong>Accountability Declaration:</strong></p>
+    <p class="muted">By accepting this certificate and the corresponding plate, the recipient affirms that the information submitted is true, accurate, and complete, and consents to the use of said information for lawful LTO transactions and official records.</p>
+    
+<p>Issued this <strong><span id="dateOut2">[date]</span></strong> – 
+<strong><span id="timeOut2">[time]</span></strong> at the 
+<select id="office2" class="field-input">
+  <option value="">-- Select LTO Office --</option>
+  <option>LTO Agoo District Office</option>
+  <option>LTO Alaminos District Office</option>
+  <option>LTO Batac District Office</option>
+  <option>LTO Bayambang District Office</option>
+  <option>LTO Binalonan District Office</option>
+  <option>LTO Burgos Extension Office</option>
+  <option>LTO Candon District Office</option>
+  <option>LTO Dagupan District Office</option>
+  <option>LTO Laoag District Office</option>
+  <option>LTO Lingayen District Office</option>
+  <option>LTO Naguilian Extension Office</option>
+  <option>LTO San Carlos District Office</option>
+  <option>LTO Rosales District Office</option>
+  <option>LTO San Fernando La Union District Office</option>
+  <option>LTO San Ildefonso District Office</option>
+</select></p>
+  </div>
+
+  <!-- Buttons -->
+  <button class="print-btn" onclick="saveAndPrint()">Print (2 Copies)</button>
+  <button class="print-btn" onclick="generateExcel()">Generate Excel File</button>
+  <button class="print-btn" onclick="openRecordsWindow()">Manage Records</button>
+  <button class="print-btn" onclick="openDeletedWindow()">Deleted History</button>
+
+  <!-- SheetJS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js">
+// Auto delete all records at midnight
+function checkMidnightClear() {
+  let lastClear = localStorage.getItem("lastClearDate");
+  let today = new Date().toLocaleDateString("en-PH");
+
+  if (lastClear !== today) {
+    // Clear only at the first run each new day
+    let all = JSON.parse(localStorage.getItem("certRecords") || "[]");
+    if (all.length) {
+      // Move to deleted history before clearing
+      let dels = JSON.parse(localStorage.getItem("deletedRecords") || "[]");
+      dels = dels.concat(all);
+      localStorage.setItem("deletedRecords", JSON.stringify(dels));
+    }
+    // Clear active records
+    localStorage.setItem("certRecords", JSON.stringify([]));
+    // Mark as cleared for today
+    localStorage.setItem("lastClearDate", today);
+    console.log("Records auto-cleared at midnight.");
+  }
+}
+
+// Run check every minute
+setInterval(checkMidnightClear, 60000);
+checkMidnightClear(); // also run immediately on load
+
+</script>
+
+  <script>
+  // Utility
+  function formatDate(d){return d.toLocaleDateString('en-PH',{year:'numeric',month:'long',day:'numeric'});}
+  function formatTime(d){return d.toLocaleTimeString('en-PH',{hour:'numeric',minute:'2-digit',hour12:true});}
+  function renderNow(){let now=new Date();dateOut.textContent=formatDate(now);timeOut.textContent=formatTime(now);dateOut2.textContent=formatDate(now);timeOut2.textContent=formatTime(now);}
+  function syncInputs(){['owner','makeModel','mvFile','engine','chassis','oldPlate','office',].forEach(f=>{let a=document.getElementById(f),b=document.getElementById(f+'2');if(a&&b)a.addEventListener('input',()=>b.value=a.value);});}
+  document.addEventListener('DOMContentLoaded',()=>{renderNow();syncInputs();});setInterval(renderNow,30000);
+
+  // Save & Print
+  function saveAndPrint(){let now=new Date();let rec={date:formatDate(now),time:formatTime(now),owner:owner.value,makeModel:makeModel.value,mvFile:mvFile.value,engine:engine.value,chassis:chassis.value,oldPlate:oldPlate.value,newPlate:newPlate.value};let all=JSON.parse(localStorage.getItem('certRecords')||'[]');all.push(rec);localStorage.setItem('certRecords',JSON.stringify(all));window.print();}
+
+  // Excel
+  function generateExcel(){let all=JSON.parse(localStorage.getItem('certRecords')||'[]');if(!all.length){alert('No records found.');return;}let ws=XLSX.utils.json_to_sheet(all);let wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Certificates');XLSX.writeFile(wb,'LTO_Records.xlsx');}
+
+  // Reprint
+  function loadRecordAndPrint(){let r=JSON.parse(localStorage.getItem('tempRecord'));if(!r)return;['owner','makeModel','mvFile','engine','chassis','oldPlate','newPlate'].forEach(k=>{document.getElementById(k).value=r[k]||'';document.getElementById(k+'2').value=r[k]||'';});renderNow();window.print();}
+
+  // Manage Records
+  function openRecordsWindow(){let all=JSON.parse(localStorage.getItem('certRecords')||'[]');let dels=JSON.parse(localStorage.getItem('deletedRecords')||'[]');let w=window.open('','Records','width=1000,height=600,scrollbars=yes');w.document.write(`<html><head><title>Manage Records</title><style>body{font-family:Arial;padding:20px;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #999;padding:6px;}th{background:#eee;}button{margin:2px;padding:4px 8px;}#modalOverlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);justify-content:center;align-items:center;}#modalBox{background:#fff;padding:20px;border-radius:6px;width:400px;}#modalBox input{display:block;width:100%;margin:8px 0;padding:6px;}
+@media print {
+  select.field-input {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    border: none;
+    background: none;
+    pointer-events: none;
+  }
+}
+
+</style></head><body><h2>Saved Records</h2><table><thead><tr><th>Date</th><th>Time</th><th>Owner</th><th>Make/Model</th><th>MV File</th><th>Old Plate</th><th>New Plate</th><th>Engine</th><th>Chassis</th><th>Action</th></tr></thead><tbody id="recordsTable"></tbody></table><div id="modalOverlay"><div id="modalBox"><h3>Edit Record</h3><input id="editOwner"><input id="editMakeModel"><input id="editMVFile" maxlength="15"><input id="editOldPlate"><input id="editNewPlate" maxlength="6"><input id="editEngine"><input id="editChassis"><button onclick="saveEdit()">💾 Save</button><button onclick="closeModal()">❌ Cancel</button></div></div><script>let all=JSON.parse(localStorage.getItem("certRecords")||"[]");let dels=JSON.parse(localStorage.getItem("deletedRecords")||"[]");let editIndex=null;function render(){let t=document.getElementById("recordsTable");t.innerHTML="";all.forEach((r,i)=>{let row=document.createElement("tr");row.innerHTML=\`<td>\${r.date}</td><td>\${r.time}</td><td>\${r.owner}</td><td>\${r.makeModel}</td><td>\${r.mvFile}</td><td>\${r.oldPlate}</td><td>\${r.newPlate}</td><td>\${r.engine}</td><td>\${r.chassis}</td><td><button onclick="editRec(\${i})">✏ Edit</button><button onclick="reprintRec(\${i})">🖨 Reprint</button><button onclick="delRec(\${i})">❌ Delete</button></td>\`;t.appendChild(row);});}function editRec(i){editIndex=i;let r=all[i];editOwner.value=r.owner;editMakeModel.value=r.makeModel;editMVFile.value=r.mvFile;editOldPlate.value=r.oldPlate;editNewPlate.value=r.newPlate;editEngine.value=r.engine;editChassis.value=r.chassis;modalOverlay.style.display="flex";}function saveEdit(){if(editIndex===null)return;let r=all[editIndex];r.owner=editOwner.value;r.makeModel=editMakeModel.value;r.mvFile=editMVFile.value;r.oldPlate=editOldPlate.value;r.newPlate=editNewPlate.value;r.engine=editEngine.value;r.chassis=editChassis.value;localStorage.setItem("certRecords",JSON.stringify(all));closeModal();render();}function closeModal(){modalOverlay.style.display="none";}function reprintRec(i){localStorage.setItem("tempRecord",JSON.stringify(all[i]));window.opener.loadRecordAndPrint();}function delRec(i){if(confirm("Move record to Deleted History?")){let rm=all.splice(i,1)[0];dels.push(rm);localStorage.setItem("certRecords",JSON.stringify(all));localStorage.setItem("deletedRecords",JSON.stringify(dels));render();}}render();<\/script></body></html>`);w.document.close();}
+
+  // Deleted Records
+  function openDeletedWindow(){let dels=JSON.parse(localStorage.getItem('deletedRecords')||'[]');let act=JSON.parse(localStorage.getItem('certRecords')||'[]');let w=window.open('','Deleted','width=1000,height=600,scrollbars=yes');w.document.write(`<html><head><title>Deleted Records</title><style>body{font-family:Arial;padding:20px;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #999;padding:6px;}th{background:#eee;}button{margin:2px;padding:4px 8px;}
+@media print {
+  select.field-input {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    border: none;
+    background: none;
+    pointer-events: none;
+  }
+}
+
+</style></head><body><h2>Deleted Records</h2><table><thead><tr><th>Date</th><th>Time</th><th>Owner</th><th>Make/Model</th><th>MV File</th><th>Old Plate</th><th>New Plate</th><th>Engine</th><th>Chassis</th><th>Action</th></tr></thead><tbody id="delTable"></tbody></table><script>let dels=JSON.parse(localStorage.getItem("deletedRecords")||"[]");let act=JSON.parse(localStorage.getItem("certRecords")||"[]");function render(){let t=document.getElementById("delTable");t.innerHTML="";dels.forEach((r,i)=>{let row=document.createElement("tr");row.innerHTML=\`<td>\${r.date}</td><td>\${r.time}</td><td>\${r.owner}</td><td>\${r.makeModel}</td><td>\${r.mvFile}</td><td>\${r.oldPlate}</td><td>\${r.newPlate}</td><td>\${r.engine}</td><td>\${r.chassis}</td><td><button onclick="restore(\${i})">↩ Restore</button><button onclick="removePerm(\${i})">🗑 Remove</button></td>\`;t.appendChild(row);});}function restore(i){let rec=dels.splice(i,1)[0];act.push(rec);localStorage.setItem("certRecords",JSON.stringify(act));localStorage.setItem("deletedRecords",JSON.stringify(dels));render();}function removePerm(i){if(confirm("Are you sure you want to permanently delete this record?")){dels.splice(i,1);localStorage.setItem("deletedRecords",JSON.stringify(dels));render();}}render();<\/script></body></html>`);w.document.close();}
+  
+// Auto delete all records at midnight
+function checkMidnightClear() {
+  let lastClear = localStorage.getItem("lastClearDate");
+  let today = new Date().toLocaleDateString("en-PH");
+
+  if (lastClear !== today) {
+    // Clear only at the first run each new day
+    let all = JSON.parse(localStorage.getItem("certRecords") || "[]");
+    if (all.length) {
+      // Move to deleted history before clearing
+      let dels = JSON.parse(localStorage.getItem("deletedRecords") || "[]");
+      dels = dels.concat(all);
+      localStorage.setItem("deletedRecords", JSON.stringify(dels));
+    }
+    // Clear active records
+    localStorage.setItem("certRecords", JSON.stringify([]));
+    // Mark as cleared for today
+    localStorage.setItem("lastClearDate", today);
+    console.log("Records auto-cleared at midnight.");
+  }
+}
+
+// Run check every minute
+setInterval(checkMidnightClear, 60000);
+checkMidnightClear(); // also run immediately on load
+
+</script>
+</body>
+</html>
